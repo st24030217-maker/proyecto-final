@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title> PROYECTO FINAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    margin: 0;
+    padding: 20px;
+    transition: background 0.3s ease;
+  }
+
+  h1 {
+    text-align: center;
+    color: #38bdf8;
+    letter-spacing: 2px;
+  }
+  .info-box {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(56,189,248,0.3), inset 0 0 15px rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.4);
+    backdrop-filter: blur(4px);
+  }
+  .info-header {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #38bdf8;
+    letter-spacing: 1px;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 12px;
+  }
+  .info-field {
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .info-field:hover {
+    transform: translateY(-3px);
+    background: rgba(56,189,248,0.1);
+  }
+  .info-label {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .info-value {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .btn {
+    background: linear-gradient(90deg,#06b6d4,#3b82f6);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, opacity 0.3s;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+  }
+  .btn:hover {
+    background: linear-gradient(90deg,#0ea5e9,#2563eb);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 15px;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(56,189,248,0.4);
+  }
+  .viewer {
+    margin-top: 20px;
+    display: none;
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(56,189,248,0.3);
+    border: 1px solid rgba(56,189,248,0.3);
+    animation: fadeIn 0.4s ease;
+  }
+  #doc-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #38bdf8;
+  }
+  iframe {
+    width: 100%;
+    height: 80vh;
+    border: none;
+    border-radius: 8px;
+    background: #0f172a;
+    transition: opacity 0.3s ease;
+  }
+  @media (max-width: 768px) {
+    iframe { height: 60vh; }
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  .error-msg {
+    text-align: center;
+    color: #f87171;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  }
+</style>
+<script>
+  const docs = [
+    {file:'Resumen_CMD_Comandos (1).pdf',title:'Resumen CMD Comandos'},
+    {file:'Documento sin título.pdf',title:'Resumen Unidad 1'},
+    {file:'Resumen Unidad 3 (2).pdf',title:'Resumen Unidad 3'},
+    {file:'resumen_linux 4.pdf',title:'Resumen de Temas-Linux'}
+  ];
+  let currentIndex = -1;
+
+  function verPDF(index){
+    currentIndex = index;
+    const visor = document.getElementById('visor');
+    const titleElem = document.getElementById('doc-title');
+    const errorElem = document.getElementById('error-msg');
+
+    visor.style.opacity = 0;
+    errorElem.textContent = '';
+    visor.src = docs[index].file;
+    visor.onload = () => {
+      visor.style.display = 'block';
+      visor.style.opacity = 1;
+    };
+    visor.onerror = () => {
+      visor.style.display = 'none';
+      errorElem.textContent = 'Error al cargar el documento. Verifique que el archivo exista.';
+    };
+
+    titleElem.textContent = docs[index].title;
+    document.getElementById('viewer').style.display = 'block';
+    actualizarBotones();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function regresar(){
+    document.getElementById('visor').src = '';
+    document.getElementById('viewer').style.display = 'none';
+    currentIndex = -1;
+  }
+
+  function siguientePDF(){
+    if(currentIndex < docs.length-1) verPDF(currentIndex+1);
+  }
+
+  function anteriorPDF(){
+    if(currentIndex > 0) verPDF(currentIndex-1);
+  }
+
+  function actualizarBotones(){
+    document.getElementById('btn-anterior').disabled = (currentIndex <= 0);
+    document.getElementById('btn-siguiente').disabled = (currentIndex >= docs.length-1);
+  }
+
+</script>
+</head>
+<body>
+<h1>proyecto final</h1>
+<div class="info-box">
+  <div class="info-header">Información del Proyecto</div>
+  <div class="info-grid">
+    <div class="info-field">
+      <div class="info-label">INTEGRANTES:</div>
+      <div class="info-value"> CESAR, ALEJANDRO, SEBAS, EMILIANO.</div>
+    </div>
+    <div class="info-field">
+      <div class="info-label">MATERIA:</div>
+      <div class="info-value"> SISTEMAS OPERATIVOS.</div>
+    </div>
+    <div class="info-field">
+      <div class="info-label">PROFESORA:</div>
+      <div class="info-value"> DCC.MARIA DE LA LUZ MEDINA.</div>
+    </div>
+    <div class="info-field">
+      <div class="info-label">UNIVERSIDAD:</div>
+      <div class="info-value"> UNIVERSIDAD TECNOLOGICA DE LA LAGUNA DURANGO.</div>
+    </div>
+  </div>
+</div>
+<div class="grid">
+  <div class="card"><button class="btn" onclick="verPDF(0)">Resumen CMD Comandos</button></div>
+  <div class="card"><button class="btn" onclick="verPDF(1)">Resumen Unidad 1</button></div>
+  <div class="card"><button class="btn" onclick="verPDF(2)">Resumen Unidad 3</button></div>
+  <div class="card"><button class="btn" onclick="verPDF(3)">resumen_linux</button></div>
+</div>
+<div class="viewer" id="viewer">
+  <div id="doc-title"></div>
+  <div id="error-msg" class="error-msg"></div>
+  <button class="btn" onclick="regresar()">Regresar</button>
+  <button class="btn" id="btn-anterior" onclick="anteriorPDF()">Anterior PDF</button>
+  <button class="btn" id="btn-siguiente" onclick="siguientePDF()">Siguiente PDF</button>
+  <iframe id="visor"></iframe>
+</div>
+</body>
+</html>
